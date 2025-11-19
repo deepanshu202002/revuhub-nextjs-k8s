@@ -1,0 +1,61 @@
+name: CI/CD pipeline
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Login to Dockerhub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKHUB_USERNAME }}
+          password: ${{ secrets.DOCKHUB_TOKEN }}
+      - name: Build nextjs image
+        run: |
+          docker build \ 
+             -t ${{ secrets.DOCKERHUB_USERNAME }}/revuhub-nextjs:v1 \
+             -f revuhub/nextjs.Dockerfile \
+               revuhub
+      - name: Push nextjs image
+        run: |
+          docker push ${{ secrets.DOCKERHUB_USERNAME}}/revuhub-nextjs:v1
+      - name: Build ai servie image
+        run: |
+          docker build \
+          -t ${{ secrets.DOCKERHUB_USERNAME}}/revuhub-ai:latest \
+          -f ai-service/Dockerfile.ai \
+           ai-service
+      - name: Push Ai service image
+        run: |
+          docker push ${{ secrets.DOCKERHUB_USERNAME}}/revuhub-ai:latest
+  # just for learing purpose
+  deploy-tok8s:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+      - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-south-1
+      - name: Set up kubectl
+        run: |
+          curl -o kubectl https://amazon-eks.s3.us-west-2.amazonaws.com/1.29.0/2024-04-19/bin/linux/amd64/kubectl
+          chmod +x ./kubectl
+          sudo mv ./kubectl /usr/local/bin
+
+      - name: Connect to EKS cluster
+        run: |
+          aws eks update-kubeconfig --name your-eks-cluster-name --region ap-south-1
+      - name: Deploy to EKS
+        run: |
+          kubectl apply -f k8s/

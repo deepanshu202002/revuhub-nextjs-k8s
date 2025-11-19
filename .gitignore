@@ -1,0 +1,65 @@
+# -------------------------
+# Node.js / Next.js
+# -------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+.next/
+out/
+dist/
+
+# Env files
+.env
+.env.local
+docker.env
+.env.development
+.env.*
+!.env.example
+
+# -------------------------
+# Python / FastAPI (AI app)
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+
+# Toxic dataset or training files
+review-ai-service/dataset/
+review-ai-service/model/
+review-ai-service/checkpoints/
+*.pt
+*.pth
+*.csv
+# -------------------------
+# Docker / Build
+# -------------------------
+*.tar
+*.img
+
+# -------------------------
+# Kubernetes Secrets
+# -------------------------
+k8s/*secret*.yaml
+k8s/*Secret*.yaml
+
+# Optional: ignore all secret YAMLs
+*.secret.yaml
+*.secrets.yaml
+
+# -------------------------
+# OS/System files
+# -------------------------
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# IDE files
+# -------------------------
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".", // <--- THIS is required
+    "paths": {
+      "@/*": ["src/*"] // <--- remove "./"
+    }
+  }
+}
