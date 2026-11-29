@@ -1,6 +1,6 @@
-🚀 RevuHub – AI-Powered Review Platform
+🚀 Revio – AI-Powered Review Platform
 
-RevuHub is a full-stack product review platform that uses an AI-driven toxicity detection system to automatically moderate user-generated reviews. It delivers a smooth customer experience along with a dedicated admin dashboard for approving or declining submissions.
+Revio is a full-stack product review platform that uses an AI-driven toxicity detection system to automatically moderate user-generated reviews. It delivers a smooth customer experience along with a dedicated admin dashboard for approving or declining submissions.
 
 This project reflects strong, end-to-end expertise across modern full-stack engineering, applied machine learning, and cloud-native DevOps.
 
